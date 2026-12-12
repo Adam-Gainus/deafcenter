@@ -36,6 +36,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/invite-staff/invite-staff.page').then((m) => m.InviteStaffPage),
       },
       {
+        path: 'sign-up',
+        loadComponent: () => import('./pages/sign-up/sign-up.page').then((m) => m.SignUpPage),
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full',

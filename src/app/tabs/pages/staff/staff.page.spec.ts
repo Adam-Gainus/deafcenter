@@ -1,5 +1,6 @@
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { AuthService } from '../../../services/auth.service';
 
@@ -10,6 +11,7 @@ describe('StaffPage', () => {
   let fixture: ComponentFixture<StaffPage>;
 
   beforeEach(() => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(StaffPage);
     component = fixture.componentInstance;
     fixture.detectChanges();

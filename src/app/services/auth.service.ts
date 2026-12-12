@@ -1,6 +1,12 @@
 import { computed, Injectable, signal } from '@angular/core';
 import type { User } from 'firebase/auth';
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signOut,
+} from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
@@ -25,6 +31,12 @@ export class AuthService {
   }
 
   async logOut(): Promise<void> {
+    await signOut(auth);
+  }
+
+  async signUp(email: string, password: string): Promise<void> {
+    const { user } = await createUserWithEmailAndPassword(auth, email.trim(), password);
+    await sendEmailVerification(user);
     await signOut(auth);
   }
 
