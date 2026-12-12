@@ -128,6 +128,9 @@ export class StaffPage implements ViewWillEnter {
   }
 
   private async loadEvents(): Promise<void> {
+    if (this.auth.isApprover()) {
+      await this.eventService.deleteOldEvents();
+    }
     const events = await this.eventService.getUpcomingForStaff();
     this.events.set(events);
   }

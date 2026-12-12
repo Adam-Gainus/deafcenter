@@ -40,6 +40,15 @@ export class EventService {
     await deleteDoc(doc(db, 'events', id));
   }
 
+  async deleteOldEvents(): Promise<void> {
+    const cutoff = new Date(Date.now() - 72 * 60 * 60 * 1000);
+    const oldQuery = query(collection(db, 'events'), where('end', '<', cutoff));
+    const snapshot = await getDocs(oldQuery);
+    for (const oldEvent of snapshot.docs) {
+      await deleteDoc(oldEvent.ref);
+    }
+  }
+
   async approve(event: CenterEvent): Promise<void> {
     if (event.request === 'delete') {
       await this.deleteEvent(event.id);

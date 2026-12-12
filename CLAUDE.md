@@ -25,6 +25,7 @@ I am building it for my externship hours, so it must be clean, finished, and on 
 - Approval: when regular staff add, cancel, or delete an event, 1 approver (any manager or the director) must approve it. A new event stays hidden from the public until approved. Approvers can add, cancel, and delete right away.
 - Adding staff: managers and the director invite new hires by email and role (invite system, works on the free plan). The new hire creates their own password and verifies their email. Managers can invite staff and managers; only the director can invite a director. Approvers remove staff by deleting their staff document.
 - The app uses the device date and time: hide past events, and "This week" always starts from today.
+- Delete old events: 72 hours after an event ends (scheduled or cancelled), it is deleted from Firestore. On the free plan, the app does this cleanup when a manager or the director opens the Staff page. (Firestore TTL would do it automatically, but it needs the Blaze plan.)
 - Show event times in the center's time zone.
 
 ## Later features
