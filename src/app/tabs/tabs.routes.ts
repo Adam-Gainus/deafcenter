@@ -32,6 +32,10 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/event-form/event-form.page').then((m) => m.EventFormPage),
       },
       {
+        path: 'invite-staff',
+        loadComponent: () => import('./pages/invite-staff/invite-staff.page').then((m) => m.InviteStaffPage),
+      },
+      {
         path: '',
         redirectTo: '/tabs/home',
         pathMatch: 'full',

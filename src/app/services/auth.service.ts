@@ -1,7 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import type { User } from 'firebase/auth';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
 import type { StaffRole } from '../models/staff-role';
@@ -26,6 +26,11 @@ export class AuthService {
 
   async logOut(): Promise<void> {
     await signOut(auth);
+  }
+
+  async inviteStaff(email: string, role: StaffRole): Promise<void> {
+    const cleanEmail = email.trim().toLowerCase();
+    await setDoc(doc(db, 'invites', cleanEmail), { role });
   }
 
   private async loadRole(uid: string): Promise<StaffRole | null> {
