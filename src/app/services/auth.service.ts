@@ -7,7 +7,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
 import type { StaffRole } from '../models/staff-role';
@@ -22,7 +22,7 @@ export class AuthService {
   constructor() {
     onAuthStateChanged(auth, async (user) => {
       this.user.set(user);
-      this.role.set(user ? await this.loadRole(user.uid) : null);
+      this.role.set(user ? await this.loadRole(user) : null);
     });
   }
 
@@ -45,11 +45,26 @@ export class AuthService {
     await setDoc(doc(db, 'invites', cleanEmail), { role });
   }
 
-  private async loadRole(uid: string): Promise<StaffRole | null> {
-    const staffDoc = await getDoc(doc(db, 'staff', uid));
+  private async loadRole(user: User): Promise<StaffRole | null> {
+    const staffDoc = await getDoc(doc(db, 'staff', user.uid));
     if (!staffDoc.exists()) {
-      return null;
+      return this.joinFromInvite(user);
     }
     return staffDoc.data()['role'] ?? 'staff';
+  }
+
+  private async joinFromInvite(user: User): Promise<StaffRole | null> {
+    if (!user.emailVerified || !user.email) {
+      return null;
+    }
+    const inviteRef = doc(db, 'invites', user.email.toLowerCase());
+    const invite = await getDoc(inviteRef);
+    if (!invite.exists()) {
+      return null;
+    }
+    const role: StaffRole = invite.data()['role'];
+    await setDoc(doc(db, 'staff', user.uid), { role, email: user.email });
+    await deleteDoc(inviteRef);
+    return role;
   }
 }
