@@ -16,6 +16,7 @@
   <ion-button expand="block" size="large" routerLink="/tabs/event-form">Add event</ion-button>
   @if (auth.isApprover()) {
   <ion-button expand="block" size="large" fill="outline" routerLink="/tabs/invite-staff">Invite staff</ion-button>
+  <ion-button expand="block" size="large" fill="outline" routerLink="/tabs/staff-list">Staff list</ion-button>
   }
   <h3>Upcoming events</h3>
   @for (event of events(); track event.id) {

@@ -7,10 +7,10 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
-import { deleteDoc, doc, getDoc, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
-import type { StaffRole } from '../models/staff-role';
+import type { StaffMember, StaffRole } from '../models/staff-role';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -43,6 +43,20 @@ export class AuthService {
   async inviteStaff(email: string, role: StaffRole): Promise<void> {
     const cleanEmail = email.trim().toLowerCase();
     await setDoc(doc(db, 'invites', cleanEmail), { role });
+  }
+
+  async getStaff(): Promise<StaffMember[]> {
+    const snapshot = await getDocs(collection(db, 'staff'));
+    return snapshot.docs.map((staffDoc) => ({
+      uid: staffDoc.id,
+      name: staffDoc.data()['name'],
+      email: staffDoc.data()['email'],
+      role: staffDoc.data()['role'] ?? 'staff',
+    }));
+  }
+
+  async removeStaff(uid: string): Promise<void> {
+    await deleteDoc(doc(db, 'staff', uid));
   }
 
   private async loadRole(user: User): Promise<StaffRole | null> {

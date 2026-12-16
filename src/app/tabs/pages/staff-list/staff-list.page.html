@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/staff"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Staff list</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (errorMessage()) {
+  <ion-text color="danger">
+    <p>{{ errorMessage() }}</p>
+  </ion-text>
+  }
+
+  <ion-list>
+    @for (member of staff(); track member.uid) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ member.name ?? member.email }}</h2>
+        @if (member.name) {
+        <p>{{ member.email }}</p>
+        }
+      </ion-label>
+      <ion-badge slot="end">{{ member.role }}</ion-badge>
+      @if (canRemove(member)) {
+      <ion-button slot="end" color="danger" fill="outline" (click)="remove(member)">Remove</ion-button>
+      }
+    </ion-item>
+    } @empty {
+    <p>No staff found.</p>
+    }
+  </ion-list>
+</ion-content>
