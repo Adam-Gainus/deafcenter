@@ -1,13 +1,45 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title>events</ion-title>
+    <ion-title>Events</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">events</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-sergment [(ngModel)]="category" [scrollable]="true">
+    <ion-sergment-button value="all">
+      <ion-label>All</ion-label>
+    </ion-sergment-button>
+    <ion-sergment-button value="event">
+      <ion-label>Event</ion-label>
+    </ion-sergment-button>
+    <ion-sergment-button value="workshop">
+      <ion-label>Workshop</ion-label>
+    </ion-sergment-button>
+    <ion-sergment-button value="class">
+      <ion-label>Class</ion-label>
+    </ion-sergment-button>
+  </ion-sergment>
+
+  @for (event of shownEvents(); track event.id) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ event.title }}</ion-card-title>
+      <ion-card-subtitle>
+        {{ event.start | date: 'EEE, MMM d · h:mm a' }} - {{ event.end | date: 'h:mm a' }}
+      </ion-card-subtitle>
+    </ion-card-header>
+    <ion-content>
+      <ion-badge color="primary">{{ event.category }}</ion-badge>
+      @if (event.status === 'cancelled') {
+      <ion-badge color="danger">CANCELLED</ion-badge>
+      }
+      <p>📍 {{ event.place }}</p>
+      @if (event.details) {
+      <p>{{ event.details }}</p>
+      }
+    </ion-content>
+  </ion-card>
+  } @empty {
+  <p>No upcoming events.</p>
+  }
 </ion-content>
