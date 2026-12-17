@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/staff"></ion-back-button>
     </ion-buttons>
-    <ion-title>Add event</ion-title>
+    <ion-title>{{ eventId() ? 'Edit event' : 'Add event' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 

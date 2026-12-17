@@ -1,6 +1,17 @@
 import { Injectable } from '@angular/core';
 import type { QueryDocumentSnapshot } from 'firebase/firestore';
-import { addDoc, collection, deleteDoc, deleteField, doc, getDocs, query, updateDoc, where } from 'firebase/firestore';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  deleteField,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  updateDoc,
+  where,
+} from 'firebase/firestore';
 
 import { db } from '../firebase';
 import type { CenterEvent, EventRequest, EventStatus } from '../models/center-event';
@@ -26,6 +37,15 @@ export class EventService {
 
   async addEvent(event: Omit<CenterEvent, 'id'>): Promise<void> {
     await addDoc(collection(db, 'events'), event);
+  }
+
+  async getEvent(id: string): Promise<CenterEvent | null> {
+    const snapshot = await getDoc(doc(db, 'events', id));
+    return snapshot.exists() ? this.toCenterEvent(snapshot) : null;
+  }
+
+  async updateEvent(id: string, changes: Omit<CenterEvent, 'id' | 'status'>): Promise<void> {
+    await updateDoc(doc(db, 'events', id), changes);
   }
 
   async requestChange(id: string, request: EventRequest): Promise<void> {
