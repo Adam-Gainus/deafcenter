@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import type { ViewWillEnter } from '@ionic/angular';
 import {
+  IonButtons,
+  IonBackButton,
   IonContent,
   IonHeader,
   IonTitle,
@@ -31,6 +33,7 @@ import { EventService } from '../../../services/events.service';
   templateUrl: './staff.page.html',
   styleUrls: ['./staff.page.scss'],
   imports: [
+    IonButtons,
     DatePipe,
     IonBadge,
     IonCard,
@@ -49,6 +52,7 @@ import { EventService } from '../../../services/events.service';
     IonList,
     IonText,
     IonInput,
+    IonBackButton,
   ],
 })
 export class StaffPage implements ViewWillEnter {
