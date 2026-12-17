@@ -14,3 +14,7 @@ if (!window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList;
 }
+
+if (!Element.prototype.scrollTo) {
+  Element.prototype.scrollTo = (): void => undefined;
+}
