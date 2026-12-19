@@ -36,6 +36,11 @@
       <p>📍 {{ event.place }}</p>
       @if (event.details) {
       <p>{{ event.details }}</p>
+      } @if (canAddToCalendar && event.status !== 'cancelled') {
+      <ion-button expand="block" fill="outline" (click)="addToCalendar(event)">
+        <ion-icon slot="start" name="calendar"></ion-icon>
+        Add to calendar
+      </ion-button>
       }
     </ion-card-content>
   </ion-card>
